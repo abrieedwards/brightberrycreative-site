@@ -66,16 +66,16 @@ nav div{display:flex;gap:clamp(12px,2.6vw,34px)}nav a{color:var(--ink);font-weig
 <style>
 #try{background:var(--sun);padding:clamp(46px,6vw,80px) 0}
 .sheet{position:relative;max-width:760px;margin:26px auto 0;background:#fff;padding:clamp(24px,4vw,44px) clamp(16px,4vw,48px) 30px;rotate:-.7deg;box-shadow:0 8px 26px #7a57002e;text-align:center;background-image:linear-gradient(#e8f3f9 1px,transparent 1px),linear-gradient(90deg,#e8f3f9 1px,transparent 1px);background-size:26px 26px}
-.sheet h3{margin:0;font-size:clamp(23px,3.6vw,32px);line-height:1.25}
-.sums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}.sums label{font-size:clamp(20px,3vw,27px);font-weight:700;display:grid;justify-items:center;gap:6px}
+.sheet h3{margin:0;font-size:clamp(22px,2.6vw,27px);line-height:1.25}
+.sums{display:grid;grid-template-columns:.7fr repeat(6,minmax(0,1fr));gap:10px;margin-top:22px;align-items:end}.sums .free{display:grid;justify-items:center}.sums .free b{background:#d8f0c4;color:var(--ink)}.sums label{font-size:clamp(20px,3vw,27px);font-weight:700;display:grid;justify-items:center;gap:6px}
 .sums input{width:min(84px,86%);height:46px;text-align:center;font:700 23px Andika,sans-serif;color:#2a6f9e;border:0;border-bottom:2px solid var(--ink);border-radius:0;background:#fffc}
 .sums b{width:54px;height:60px;margin-top:10px;display:grid;place-items:center;font-size:33px;line-height:1;background:#eaf6fc;border-radius:12px 9px 13px 8px;color:#b9c7d0}.sums .ok b{background:#d8f0c4;color:var(--ink)}
 .key{margin-top:20px;font-size:17px;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 18px}#say{font-size:20px;font-weight:700;margin-top:10px;min-height:32px}
 .sheet>img{position:absolute;width:clamp(84px,14vw,150px);height:auto;right:-3%;top:clamp(-86px,-9vw,-60px)}
-@media(max-width:560px){.sheet{margin-top:64px}.sheet>img{right:0;top:-84px;width:80px}#try h2 img{width:250px;margin-left:10px}}
+@media(max-width:560px){.sums{grid-template-columns:repeat(3,minmax(0,1fr))}.sums .free{grid-column:1/-1}.sheet{margin-top:64px}.sheet>img{right:0;top:-84px;width:80px}#try h2 img{width:250px;margin-left:10px}}
 </style>
 <section id="try"><div class="in"><h2 style="--w:330px"><img src="t-try.svg" alt="Try one!" width="595" height="144"></h2>
-<div class="sheet"><img id="book" src="book-sad.webp" alt="A math book with a face" width="387" height="460"><h3>What did zero say to eight?</h3>
+<div class="sheet"><img id="book" src="book-sad.webp" alt="A math book with a face" width="387" height="460"><h3>What is a monster's favorite dessert?</h3>
 <div class="sums" id="sums"></div><div class="key" id="key"></div><p id="say" role="status">Do the math, then use the key to find each letter.</p></div></div></section>
 
 <style>
@@ -104,11 +104,11 @@ footer{background:var(--sky);padding:0 0 30px;font-size:16px}footer .in{display:
 <footer><div class="in"><span>© 2026 Bright Berry Creative</span><a href="mailto:support@brightberrycreative.com">support@brightberrycreative.com</a><a href="https://www.instagram.com/brightberrycreative/">Instagram</a><a href="https://www.facebook.com/profile.php?id=61598177542069">Facebook</a><a href="https://brightberrycreative.com/privacy.html">Privacy policy</a></div></footer>
 
 <script>{
-const $=i=>document.getElementById(i),Q=[['9 + 5',14,'N'],['3 × 3',9,'I'],['10 − 7',3,'C'],['20 ÷ 4',5,'E']];
-$('sums').innerHTML=Q.map((q,i)=>`<label>${q[0]}<input id="ans-${i}" inputmode="numeric" autocomplete="off" maxlength="3" aria-label="Answer to ${q[0]}"><b id="let-${i}" aria-hidden="true">?</b></label>`).join('');
-$('key').innerHTML=[[3,'C'],[4,'D'],[5,'E'],[7,'G'],[9,'I'],[13,'M'],[14,'N'],[20,'T']].map(k=>`<span>${k[0]} = <strong>${k[1]}</strong></span>`).join('');
+const $=i=>document.getElementById(i),Q=[['10 + 9',19,'S'],['10 − 7',3,'C'],['9 + 9',18,'R'],['20 ÷ 4',5,'E'],['8 − 7',1,'A'],['6 + 7',13,'M']];
+$('sums').innerHTML='<div class="free"><b>I</b></div>'+Q.map((q,i)=>`<label>${q[0]}<input id="ans-${i}" inputmode="numeric" autocomplete="off" maxlength="3" aria-label="Answer to ${q[0]}"><b id="let-${i}" aria-hidden="true">?</b></label>`).join('');
+$('key').innerHTML=[[1,'A'],[3,'C'],[4,'D'],[5,'E'],[13,'M'],[16,'P'],[18,'R'],[19,'S'],[20,'T']].map(k=>`<span>${k[0]} = <strong>${k[1]}</strong></span>`).join('');
 const check=()=>{let n=0;Q.forEach((q,i)=>{const e=$('ans-'+i),ok=e.value.trim()!==''&&+e.value===q[1];n+=ok;e.parentNode.classList.toggle('ok',ok);$('let-'+i).textContent=ok?q[2]:'?'});
-$('say').textContent=n===4?'"NICE belt!" You cracked it.':n?`${4-n} more to find!`:'Do the math, then use the key to find each letter.';$('book').src=n===4?'book-happy.webp':'book-sad.webp'};
+$('say').textContent=n===6?'I SCREAM! (Say it out loud!)':n?`${6-n} more to find!`:'Do the math, then use the key to find each letter.';$('book').src=n===6?'book-happy.webp':'book-sad.webp'};
 $('sums').addEventListener('input',check);
 const car=(c,d,p,l,b)=>`<div class="car" style="--l:${l};--b:${b}"><img src="${p}.webp" alt="" width="420" height="400"><svg viewBox="0 0 240 104"><path d="M12 74Q8 40 34 36l44-6q8 14 46 14t48-16l22 6q34 8 34 38 0 8-10 8H24q-11 0-12-6z" fill="${c}"/><path d="M14 62q100 14 212 0v10q0 8-9 8H24q-9 0-10-8z" fill="${d}"/><path d="M176 30l12-16 8 3-8 18z" fill="#fff"/><g fill="#2c2140"><circle cx="58" cy="80" r="22"/><circle cx="182" cy="80" r="22"/></g><g fill="#fff"><circle cx="58" cy="80" r="9"/><circle cx="182" cy="80" r="9"/></g></svg></div>`;
 $('track').insertAdjacentHTML('beforeend',car('#7fc46b','#5ea34b','cat','4%','22%')+car('#f0627e','#cf4563','foxy','37%','3%')+car('#ffd24d','#e6ae1d','mouse','69%','22%'));
