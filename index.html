@@ -76,11 +76,14 @@ nav div{display:flex;gap:clamp(12px,2.6vw,34px)}nav a{color:var(--ink);font-weig
 .fan{position:relative;aspect-ratio:1/.98;margin-bottom:26px}.fan img{position:absolute;width:62%;height:auto;box-shadow:0 6px 22px #3f364038;transition:rotate .3s,translate .3s}
 .fan img:first-child{right:3%;top:6%;rotate:6deg}.fan img:last-child{left:3%;top:2%;rotate:-4deg}.pair article:hover .fan img:first-child{rotate:10deg;translate:8px 0}.pair article:hover .fan img:last-child{rotate:-6deg}
 .pair p{max-width:30ch;margin:0 auto 14px;font-size:19px}
+.buy{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 14px}.buy .cut{padding:7px 24px}.buy .etsy{background:#2f7fae}
+.pair+.note{max-width:46ch;margin:34px auto 0;text-align:center;font-size:17px}.note a{color:inherit}
 @media(max-width:640px){.pair{grid-template-columns:1fr}}
 </style>
 <section id="puzzles"><div class="in"><h2 style="--w:560px"><img src="t-puz.svg" alt="Monster Mysteries" width="715" height="286"></h2>
-<div class="pair"><article><div class="fan"><img src="week.webp" alt="A page of puzzles from week 1" width="640" height="828"><img src="map-new.webp" alt="Monster Map Mystery cover" width="640" height="828"></div><p>20 puzzles, one big map and a very sad math book.</p><a class="cut" href="https://www.etsy.com/listing/4649129124">Monster Map on Etsy</a></article>
-<article><div class="fan"><img src="clues.webp" alt="A page of valentine puzzles" width="640" height="828"><img src="valentine.webp" alt="Monster Valentine Mystery cover" width="640" height="828"></div><p>Somebody sent a secret valentine. Who was it?</p><a class="cut" href="https://www.etsy.com/listing/4649250175">Monster Valentine on Etsy</a></article></div>
+<div class="pair"><article><div class="fan"><img src="week.webp" alt="A page of puzzles from week 1" width="640" height="828"><img src="map-new.webp" alt="Monster Map Mystery cover" width="640" height="828"></div><p>20 puzzles, one big map and a very sad math book.</p><div class="buy"><a class="cut payhip-buy-button" data-theme="none" data-product="9T2OE" href="https://payhip.com/b/9T2OE">Buy here, $1.25</a><a class="cut etsy" href="https://www.etsy.com/listing/4649129124">Buy on Etsy</a></div></article>
+<article><div class="fan"><img src="clues.webp" alt="A page of valentine puzzles" width="640" height="828"><img src="valentine.webp" alt="Monster Valentine Mystery cover" width="640" height="828"></div><p>Somebody sent a secret valentine. Who was it?</p><div class="buy"><a class="cut payhip-buy-button" data-theme="none" data-product="Qb7yP" href="https://payhip.com/b/Qb7yP">Buy here, $2.50</a><a class="cut etsy" href="https://www.etsy.com/listing/4649250175">Buy on Etsy</a></div></article></div>
+<p class="note">These are PDFs to print at home. Payhip handles the checkout and emails your download link. Any trouble? Write to <a href="mailto:support@brightberrycreative.com">support@brightberrycreative.com</a>.</p>
 </div></section>
 
 <style>
@@ -133,4 +136,5 @@ $('sums').addEventListener('input',check);
 const car=(c,d,p,l,b)=>`<div class="car" style="--l:${l};--b:${b}"><img src="${p}.webp" alt="" width="420" height="400"><svg viewBox="0 0 240 104"><path d="M12 74Q8 40 34 36l44-6q8 14 46 14t48-16l22 6q34 8 34 38 0 8-10 8H24q-11 0-12-6z" fill="${c}"/><path d="M14 62q100 14 212 0v10q0 8-9 8H24q-9 0-10-8z" fill="${d}"/><path d="M176 30l12-16 8 3-8 18z" fill="#fff"/><g fill="#2c2140"><circle cx="58" cy="80" r="22"/><circle cx="182" cy="80" r="22"/></g><g fill="#fff"><circle cx="58" cy="80" r="9"/><circle cx="182" cy="80" r="9"/></g></svg></div>`;
 $('track').insertAdjacentHTML('beforeend',car('#7fc46b','#5ea34b','cat','4%','22%')+car('#f0627e','#cf4563','foxy','37%','3%')+car('#ffd24d','#e6ae1d','mouse','69%','22%'));
 const h=window.claude?.hot;h?.snapshot?.(()=>Q.map((q,i)=>$('ans-'+i).value));const start=d=>{if(Array.isArray(d))d.forEach((v,i)=>{if($('ans-'+i))$('ans-'+i).value=v});check()};h?.ready?h.ready(start):start(h?.data);
-}</script></body></html>
+}</script><script src="https://payhip.com/payhip.js" async></script>
+</body></html>
